@@ -1,0 +1,365 @@
+:root {
+  --paper: #F5F1E8;
+  --surface: #FBF9F3;
+  --ink: #1B1814;
+  --ink-soft: #5C564B;
+  --line: #D9D2C2;
+  --accent: #C0392B;
+  --accent-2: #2F5D62;
+  --gold: #A9802E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 24rem),
+    linear-gradient(var(--paper), var(--paper));
+  color: var(--ink);
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--ink) 3%, transparent) 1px, transparent 1px);
+  background-size: 37px 37px;
+}
+
+.page-shell {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.eyebrow,
+.section-kicker,
+.path-label,
+.chips span {
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  color: var(--accent-2);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: "Fraunces", "Noto Serif SC", serif;
+  font-size: clamp(42px, 8vw, 72px);
+  line-height: 0.98;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--ink-soft);
+  margin: 12px 0 0;
+}
+
+.composer {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 28px;
+}
+
+label {
+  display: block;
+  color: var(--ink-soft);
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 18px;
+  font: inherit;
+  outline: none;
+}
+
+textarea:focus,
+button:focus-visible {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 18%, transparent);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+button {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  font: 700 15px/1 "Noto Sans SC", sans-serif;
+  padding: 0 20px;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: var(--accent-2);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+  transform: none;
+}
+
+.loading {
+  padding: 28px 0;
+  color: var(--ink-soft);
+}
+
+.loading-line {
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+  margin-bottom: 14px;
+}
+
+.loading-line::after {
+  content: "";
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: var(--accent-2);
+  animation: pulse-line 1.65s ease-in-out infinite;
+}
+
+#loading-text {
+  transition: opacity 220ms ease;
+}
+
+.error {
+  border-left: 3px solid var(--accent);
+  color: var(--accent);
+  margin-top: 28px;
+  padding: 12px 0 12px 16px;
+}
+
+.result {
+  margin-top: 34px;
+}
+
+.result-section {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  animation: reveal 420ms ease both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.section-kicker {
+  color: var(--ink-soft);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+h3,
+h4 {
+  font-family: "Noto Serif SC", serif;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+blockquote {
+  border-left: 3px solid var(--accent-2);
+  font-family: "Noto Serif SC", serif;
+  font-size: 23px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+  padding-left: 18px;
+}
+
+ul {
+  margin: 0 0 16px;
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+.split {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.risk {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+}
+
+.objection {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-size: 19px;
+  margin-top: 12px;
+}
+
+.angle blockquote,
+.angle .section-kicker {
+  color: var(--accent-2);
+}
+
+.paths {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.path {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.path.conventional {
+  border-top: 3px solid var(--accent-2);
+}
+
+.path.unconventional {
+  border-top: 3px solid var(--gold);
+}
+
+.path-label {
+  color: var(--ink-soft);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chips span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
+.verdict {
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  margin-top: 18px;
+  padding: 24px;
+}
+
+.decision {
+  font-family: "Noto Serif SC", serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.kill-title,
+.kill-list {
+  color: var(--accent);
+}
+
+.quiet {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+@keyframes pulse-line {
+  0% {
+    transform: translateX(-105%);
+  }
+  55%,
+  100% {
+    transform: translateX(265%);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 24px, 760px);
+    padding-top: 28px;
+  }
+
+  .split,
+  .paths {
+    grid-template-columns: 1fr;
+  }
+
+  .verdict {
+    padding: 18px;
+  }
+
+  blockquote {
+    font-size: 20px;
+  }
+}
+
+/* 去除结果区所有列表项前的小圆点 */
+#result ul,
+#result li,
+.result-container ul,
+.result-container li,
+.rendered-content ul,
+.rendered-content li {
+    list-style-type: none !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+.web-result ul,
+.web-result li {
+    list-style-type: none !important;
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Constructive Critic Agent</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="masthead">
+        <p class="eyebrow">CONSTRUCTIVE CRITIC AGENT</p>
+        <h1>决策内参</h1>
+        <p class="subtitle">敢批判 · 会延展 · 能落地</p>
+      </header>
+
+      <section class="composer" id="composer">
+        <form id="analysis-form">
+          <label for="question">交办事项</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="8"
+            placeholder="描述你的想法或决策——我会拆开它的假设，给你两条可执行路径……"
+            required
+          ></textarea>
+          <div class="actions">
+            <button type="submit">生成决策合同</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="loading" id="loading" hidden>
+        <div class="loading-line"></div>
+        <p id="loading-text">正在拆解你的假设……</p>
+      </section>
+
+      <section class="error" id="error" hidden></section>
+      <section class="result" id="result" aria-live="polite"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
